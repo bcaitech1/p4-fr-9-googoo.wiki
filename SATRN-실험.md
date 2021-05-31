@@ -10,3 +10,6 @@
 ### 5/29 ~ 5/30
  - STARN 베이스라인 코드 구현 관련 실험
  - https://github.com/bcaitech1/p4-fr-9-googoo/issues/5
+
+### 5/31 ~
+ - 코드 구현 관련된 부분을 수정후 batch size = 50, epoch =50으로 하여 학습 중.
