@@ -1,3 +1,4 @@
+### 5/27 ~ 5/29
  - 주어진 baseline을 그대로 실행. 30epoch단위로 끊어서 실행함. 아래는 validation data에 대한 sentence accuracy이다.
 ![image](https://user-images.githubusercontent.com/51700219/120093544-f911b400-c155-11eb-99ca-ee4af7e4ec0f.png)
  - 30epoch 이후 부터 학습을 이어서 진행해 봄. 아래는 이에 대한 sentnece accuracy이다.
@@ -6,3 +7,6 @@
  - 다만 아래 그림(첫 30epoch동안의 learning rate)에서처럼 총 epoch수를 기준으로 learning rate가 cyclic하게 조절되는 스케쥴러를 사용하였기 때문에 처음부터 총 epoch수를 30이 아니라 50이나 다른 수로 잡는다면 결과가 달라질 수 있다. 하지만 30epoch씩 두번 하는건 과적합을 일으킨다.
 ![image](https://user-images.githubusercontent.com/51700219/120093655-ad133f00-c156-11eb-98b5-4434f6add32d.png)
 
+### 5/29 ~ 5/30
+ - STARN 베이스라인 코드 구현 관련 실험
+ - https://github.com/bcaitech1/p4-fr-9-googoo/issues/5
