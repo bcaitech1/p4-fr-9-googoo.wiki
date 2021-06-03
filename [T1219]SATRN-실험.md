@@ -21,3 +21,8 @@
 ### 6/2 ~ 진행 중
  - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었음.
  - 원래 SATRN논문에서 사용한 방식대로 depth-wise separable convolution으로 교체하여 학습.
+
+### 6/4 ~
+ - ignore_index를 추가하였다.
+ - 기존 베이스라인 코드에서는 CrossEntoropyLoss에 패딩토큰에 대한 ignore_index를 추가하지 않는 형태였는데 이 부분이 이해가 안되서 왜 이렇게 하는지 질문을 해보니 그냥 오타였다.
+ - ignore_index를 추가하여 패딩토큰에 대한 loss는 무시하면 <EOS>까지의 토큰들을 잘 예측하는데 더 집중할 수 있기때문에 성능이 더 오를것이라 생각하였다.
