@@ -18,3 +18,6 @@
 ![image](https://user-images.githubusercontent.com/51700219/120580288-e2c06c80-c463-11eb-9e2a-a8bdd5dbcb33.png)
  - 50 epoch에서 validation sentence accuracy = 0.6973. batch size = 34, epoch = 50일 때의 수정 전(0.6887)과 비교하여 약 1%정도 올랐다.
 
+### 6/2 ~ 진행 중
+ - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었음.
+ - 원래 SATRN논문에서 사용한 방식대로 depth-wise separable convolution으로 교체하여 학습.
