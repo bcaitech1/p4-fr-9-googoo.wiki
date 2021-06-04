@@ -22,7 +22,15 @@
  - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었음.
  - 원래 SATRN논문에서 사용한 방식대로 depth-wise separable convolution으로 교체하여 학습.
 
-### 6/4 ~
+![image](https://user-images.githubusercontent.com/51700219/120734943-b02a7880-c524-11eb-94d9-e2fd98c8bd79.png)
+ - v5가 convolution을 적용한 모델.
+ - 처음에는 점수가 더 잘나오다가 끝에 가서는 기존 모델(v4)보다 점수가 더 낮게 되었다.
+
+![image](https://user-images.githubusercontent.com/51700219/120735139-05ff2080-c525-11eb-91ee-e18af0d02b7e.png)
+ - train data에 대한 sentence accuracy는 기존 모델보다 항상 높았다. 그리고 더 안정적으로 올라간다.
+ - 과적합이라 판단하고 drop out rate를 기존의 0.1에서 0.3으로 높여서 다시 실험해보았다.
+
+### 6/
  - ignore_index를 추가하였다.
  - 기존 베이스라인 코드에서는 CrossEntoropyLoss에 패딩토큰에 대한 ignore_index를 추가하지 않는 형태였는데 이 부분이 이해가 안되서 왜 이렇게 하는지 질문을 해보니 그냥 오타였다.
  - ignore_index를 추가하여 패딩토큰에 대한 loss는 무시하면 <EOS>까지의 토큰들을 잘 예측하는데 더 집중할 수 있기때문에 성능이 더 오를것이라 생각하였다.
