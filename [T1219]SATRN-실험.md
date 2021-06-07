@@ -36,6 +36,11 @@
 
 ![image](https://user-images.githubusercontent.com/51700219/121016056-a62fa080-c7d6-11eb-840e-38f96da23ee9.png)
  - drop out을 0.2로 준 모델(v7)이 v5보다 0.003정도 더 높게 나왔다. 그러나 여전히 v4보다는 작다.
+ - drop out을 좀 더 조절해주면 좀 더 accuracy를 높일 수도 있을 것 같았지만 시간이 너무 오래 걸려서 하지 않았다. 한다고 하더라도 v4보다 크게 높은 점수를 얻을 수 있을 것 같진 않았다.
+ - 이에 대해 가설을 하나 세웠는데 현재 가지고 있는 train 데이터로는 validation 데이터에게 까지 적용할 수 있는 global한 feature를 더 이상 뽑아낼 수 없는게 아닐까 하는 것이다.
+ - 그래서 depth-wise separable convolution을 적용해도 뽑을 수 있는 global feature가 한정되어 있으니 depth-wise separable convolution을 적용하나 안하나 결과가 비슷한 것 같다. 다만 train data에만 적용되는 local feature는 train loss가 0이 될 때까지 계속 있으므로 depth-wise separable convolution을 적용했을 때의 train sentence accuracy가 더 높은 것 같다.
+ - 이를 확인해보려면 데이터가 더 있어야 할 것 같다. fully connected로는 global feature를 더 뽑는것에 한계가 있지만 depth-wise separable convolution으로는 fully connected보다 더 많은 global feature를 뽑을 수 있을만큼 데이터가 많다면 확인해 볼 수 있을 것 같다.
+ - 마침 현준님께서 이미지 데이터를 64 x 256으로 리사이즈해서 점수를 크게 올려 주셨다. 이렇게 리사이즈 된 데이터에는 뽑을 수 있는 global feature가 기존보다 더 많다는 것이므로 데이터를 늘리지 않고도 리사이즈만 해서 위의 가설을 실험해 볼 수 있을 것 같다.
 
 
 
