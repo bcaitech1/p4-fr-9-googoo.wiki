@@ -19,16 +19,25 @@
  - 50 epoch에서 validation sentence accuracy = 0.6973. batch size = 34, epoch = 50일 때의 수정 전(0.6887)과 비교하여 약 1%정도 올랐다.
 
 ### 6/2 ~ 진행 중
- - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었음.
- - 원래 SATRN논문에서 사용한 방식대로 depth-wise separable convolution으로 교체하여 학습.
+ - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었음(아래 그래프의 SATRN_v4).
+ - 원래 SATRN논문에서 사용한 방식대로 depth-wise separable convolution으로 교체하여 학습(아래 그래프의 SATRN_v5).
 
 ![image](https://user-images.githubusercontent.com/51700219/120734943-b02a7880-c524-11eb-94d9-e2fd98c8bd79.png)
  - v5가 convolution을 적용한 모델.
- - 처음에는 점수가 더 잘나오다가 끝에 가서는 기존 모델(v4)보다 점수가 더 낮게 되었다.
+ - 처음에는 점수가 더 잘나오다가 끝에 가서는 기존 모델(v4)보다 점수가 더 낮게 되었다(v4의 accuracy : 0.6973, v5의 accuracy:0.689).
 
 ![image](https://user-images.githubusercontent.com/51700219/120735139-05ff2080-c525-11eb-91ee-e18af0d02b7e.png)
- - train data에 대한 sentence accuracy는 기존 모델보다 항상 높았다. 그리고 더 안정적으로 올라간다.
+ - train data에 대한 sentence accuracy는 v5가 v4보다 항상 높았다.
  - 과적합이라 판단하고 drop out rate를 기존의 0.1에서 0.3으로 높여서 다시 실험해보았다.
+
+![image](https://user-images.githubusercontent.com/51700219/121015322-d32f8380-c7d5-11eb-88cf-ea7a914f174d.png)
+ - drop out을 0.3으로 준 모델(v6)의 validation sentence accuracy가 v5(drop out 0.1)보다 안좋게 나왔다.
+ - drop out을 너무 과하게 준 것으로 보이므로 0.2로 줄여서 다시 실험해 보았다.
+
+![image](https://user-images.githubusercontent.com/51700219/121016056-a62fa080-c7d6-11eb-840e-38f96da23ee9.png)
+ - drop out을 0.2로 준 모델(v7)이 v5보다 0.003정도 더 높게 나왔다. 그러나 여전히 v4보다는 작다.
+
+
 
 ### 6/
  - 학습이 완료된 모델로 validation dataset에 대해서 inference를 한 후 잘 맞추는 데이터와 못 맞추는 데이터를 나눠서 살펴보았다.
@@ -39,7 +48,8 @@
  - 긴 sequence일수록 모든 time step에서 정확한 토큰을 예측하여 정확히 문장전체를 예측하기가 어려워 진다(문장 전체를 정확히 예측할 확률인 joint probability자체가 낮아질 수 밖에 없음).
  - 일단 beam search를 이용하면 greedy보다는 확률이 높은 sequence를 찾을 수 있기 때문에 긴 문장을 예측하는데 도움이 될 것 같다. 또한 같은 토큰을 연속해서 예측한 결과 뿐만 아니라 다른 예측결과도 찾게 되므로 같은 토큰을 연속으로 예측하는 경우도 줄여줄 수 있을 것 같다. 
 
-### 6/
+### 6/5 ~ 6/7 
  - ignore_index를 추가하였다.
  - 기존 베이스라인 코드에서는 CrossEntoropyLoss에 패딩토큰에 대한 ignore_index를 추가하지 않는 형태였는데 이 부분이 이해가 안되서 왜 이렇게 하는지 질문을 해보니 그냥 오타였다.
  - ignore_index를 추가하여 패딩토큰에 대한 loss는 무시하면 <EOS>까지의 토큰들을 잘 예측하는데 더 집중할 수 있기때문에 성능이 더 오를것이라 생각하였다.
+ - 인철님께서 실험을 해주셨는데 아무것도 안한 기본 베이스라인 코드에서 ignore index만 추가해주니 리더보드 에서의 sentence accuracy가 0.6825에서 0.7037로 올랐다.
