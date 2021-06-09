@@ -56,8 +56,8 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
  - CBAM 논문에서는 attention을 계산 할 때 spatial attention만 한게 아니라 channel attention도 하였다.
  - 이를 SATRN 모델에도 적용하면 성능 개선에 도움이 될 수 있을것 같다.
  - attention을 계산하는 방식은 꽤 다양한데 CBAM 에서는 Transformer에서와는 다른 방식의 attenton을 사용하고 있다.
- - CBAM에서의 attention 계산방식이 파라미터 수가 더 많다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 46만개인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 105만개 정도의 파라미터가 필요하다.
- - 그러므로 CBAM에서처럼 channel attention을 적용하되 self attention으로 적용해봐야 겠다. 
+ - CBAM에서의 attention 계산방식이 파라미터 수가 더 적다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 46만개인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 8000개 정도의 파라미터가 필요하다.
+ - 그러므로 CBAM에서처럼 channel attention을 적용해 봐야 겠다. 
 
 ### 6/
  - 학습이 완료된 모델로 validation dataset에 대해서 inference를 한 후 잘 맞추는 데이터와 못 맞추는 데이터를 나눠서 살펴보았다.
