@@ -18,6 +18,12 @@
 ![image](https://user-images.githubusercontent.com/51700219/120580288-e2c06c80-c463-11eb-9e2a-a8bdd5dbcb33.png)
  - 50 epoch에서 validation sentence accuracy = 0.6973. batch size = 34, epoch = 50일 때의 수정 전(0.6887)과 비교하여 약 1%정도 올랐다.
 
+### 6/5 ~ 6/7 
+ - ignore_index를 추가하였다.
+ - 기존 베이스라인 코드에서는 CrossEntoropyLoss에 패딩토큰에 대한 ignore_index를 추가하지 않는 형태였는데 이 부분이 이해가 안되서 왜 이렇게 하는지 질문을 해보니 그냥 오타였다.
+ - ignore_index를 추가하여 패딩토큰에 대한 loss는 무시하면 <EOS>까지의 토큰들을 잘 예측하는데 더 집중할 수 있기때문에 성능이 더 오를것이라 생각하였다.
+ - 인철님께서 실험을 해주셨는데 아무것도 안한 기본 베이스라인 코드에서 ignore index만 추가해주니 리더보드 에서의 sentence accuracy가 0.6825에서 0.7037로 올랐다.
+
 ### 6/2 ~ 진행 중
  - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었음(아래 그래프의 SATRN_v4).
  - 원래 SATRN논문에서 사용한 방식대로 depth-wise separable convolution으로 교체하여 학습(아래 그래프의 SATRN_v5).
@@ -55,8 +61,3 @@
  - 긴 sequence일수록 모든 time step에서 정확한 토큰을 예측하여 정확히 문장전체를 예측하기가 어려워 진다(문장 전체를 정확히 예측할 확률인 joint probability자체가 낮아질 수 밖에 없음).
  - 일단 beam search를 이용하면 greedy보다는 확률이 높은 sequence를 찾을 수 있기 때문에 긴 문장을 예측하는데 도움이 될 것 같다. 또한 같은 토큰을 연속해서 예측한 결과 뿐만 아니라 다른 예측결과도 찾게 되므로 같은 토큰을 연속으로 예측하는 경우도 줄여줄 수 있을 것 같다. 
 
-### 6/5 ~ 6/7 
- - ignore_index를 추가하였다.
- - 기존 베이스라인 코드에서는 CrossEntoropyLoss에 패딩토큰에 대한 ignore_index를 추가하지 않는 형태였는데 이 부분이 이해가 안되서 왜 이렇게 하는지 질문을 해보니 그냥 오타였다.
- - ignore_index를 추가하여 패딩토큰에 대한 loss는 무시하면 <EOS>까지의 토큰들을 잘 예측하는데 더 집중할 수 있기때문에 성능이 더 오를것이라 생각하였다.
- - 인철님께서 실험을 해주셨는데 아무것도 안한 기본 베이스라인 코드에서 ignore index만 추가해주니 리더보드 에서의 sentence accuracy가 0.6825에서 0.7037로 올랐다.
