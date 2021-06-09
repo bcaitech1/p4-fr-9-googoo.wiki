@@ -1,3 +1,4 @@
+SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 ### 5/27 ~ 5/29
  - 주어진 baseline을 그대로 실행. 30epoch단위로 끊어서 실행함. 아래는 validation data에 대한 sentence accuracy이다.
 ![image](https://user-images.githubusercontent.com/51700219/120093544-f911b400-c155-11eb-99ca-ee4af7e4ec0f.png)
@@ -51,6 +52,12 @@
 ![image](https://user-images.githubusercontent.com/51700219/121282204-0ed06780-c914-11eb-8d26-44f55edf468f.png)
  - 64 x 256으로 resize하고 depth-wise separable convolution적용하여 실험 해보니 validation sentence accuracy가 0.7527까지 올라갔다 
 
+### 6/10 ~ 진행중
+ - CBAM 논문에서는 attention을 계산 할 때 spatial attention만 한게 아니라 channel attention도 하였다.
+ - 이를 SATRN 모델에도 적용하면 성능 개선에 도움이 될 수 있을것 같다.
+ - attention을 계산하는 방식은 꽤 다양한데 CBAM 에서는 Transformer에서와는 다른 방식의 attenton을 사용하고 있다.
+ - CBAM에서의 attention 계산방식이 파라미터 수가 더 많다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 46만개인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 105만개 정도의 파라미터가 필요하다.
+ - 그러므로 CBAM에서처럼 channel attention을 적용하되 self attention으로 적용해봐야 겠다. 
 
 ### 6/
  - 학습이 완료된 모델로 validation dataset에 대해서 inference를 한 후 잘 맞추는 데이터와 못 맞추는 데이터를 나눠서 살펴보았다.
