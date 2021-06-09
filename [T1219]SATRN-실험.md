@@ -40,9 +40,10 @@
  - 이에 대해 가설을 하나 세웠는데 현재 가지고 있는 train 데이터로는 validation 데이터에게 까지 적용할 수 있는 global한 feature를 더 이상 뽑아낼 수 없는게 아닐까 하는 것이다.
  - 그래서 depth-wise separable convolution을 적용해도 뽑을 수 있는 global feature가 한정되어 있으니 depth-wise separable convolution을 적용하나 안하나 결과가 비슷한 것 같다. 다만 train data에만 적용되는 local feature는 train loss가 0이 될 때까지 계속 있으므로 depth-wise separable convolution을 적용했을 때의 train sentence accuracy가 더 높은 것 같다.
  - 이를 확인해보려면 데이터가 더 있어야 할 것 같다. fully connected로는 global feature를 더 뽑는것에 한계가 있지만 depth-wise separable convolution으로는 fully connected보다 더 많은 global feature를 뽑을 수 있을만큼 데이터가 많다면 확인해 볼 수 있을 것 같다.
- - 마침 현준님께서 128x128로 리사이즈해서 사용하던 이미지 데이터를 64 x 256으로 리사이즈 해보는 실험을 해보신 결과 validation data에 대한 점수를 크게 올려 주셨다.(validation sentence accuracy가 0.7401까지 올라갔다) validation data에 대한 점수가 올랐다는 것은 이렇게 리사이즈 된 데이터에는 뽑을 수 있는 global feature가 기존보다 더 많다는 것이므로 데이터를 늘리지 않고도 리사이즈만 해서 위의 가설을 실험해 볼 수 있을 것 같다.
+ - 마침 우리 팀의 현준님께서 128x128로 resize해서 사용하던 이미지 데이터를 64 x 256으로 resize 해보는 실험을 해보신 결과 validation data에 대한 점수를 크게 올려 주셨다.(validation sentence accuracy가 0.7401까지 올라갔다) validation data에 대한 점수가 올랐다는 것은 이렇게 resize 된 데이터에는 뽑을 수 있는 global feature가 기존보다 더 많다는 것이므로 데이터를 늘리지 않고도 resize만 해서 위의 가설을 실험해 볼 수 있을 것 같다.
 
-
+![image](https://user-images.githubusercontent.com/51700219/121282204-0ed06780-c914-11eb-8d26-44f55edf468f.png)
+ - 64 x 256으로 resize하고 depth-wise separable convolution적용하여 실험 해보니 validation sentence accuracy가 0.7527까지 올라갔다 
 
 
 ### 6/
