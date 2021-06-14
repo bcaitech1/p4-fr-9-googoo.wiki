@@ -58,7 +58,8 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
  - attention을 계산하는 방식은 꽤 다양한데 CBAM 에서는 Transformer에서와는 다른 방식의 attenton을 사용하고 있다.
  - CBAM에서의 attention 계산방식이 파라미터 수가 더 적다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 46만개인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 8000개 정도의 파라미터가 필요하다.
  - 그러므로 CBAM에서처럼 channel attention을 적용해 봐야 겠다.
- - 실험 결과 점수가 약간 떨어졌다. 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 적용하는데 SATRN에서는 feature map에 2D positional encoding을 더하기 때문에 여기서 pooling을 하면 positional encoding값이 노이즈처럼 작용할 수 있을 것이다. 
+ - 실험 결과 점수가 거의 그대로였다. 다만 이걸 실험할 때는 데이터의 outlier들(90도, 180도, 270도 회전되어 있는 데이터)을 다시 원래상태로 회전 시킨 데이터를 사용했다. 그러므로 outlier가 그대로 있는 기존 데이터를 사용했다면 점수가 더 떨어졌을 것이다.
+ - 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 적용하는데 SATRN에서는 feature map에 2D positional encoding을 더하기 때문에 여기서 pooling을 하면 positional encoding값이 노이즈처럼 작용할 수 있을 것이다. 
 
 ### 6/
  - 학습이 완료된 모델로 validation dataset에 대해서 inference를 한 후 잘 맞추는 데이터와 못 맞추는 데이터를 나눠서 살펴보았다.
