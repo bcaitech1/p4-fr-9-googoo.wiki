@@ -25,7 +25,7 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
  - ignore_index를 추가하여 패딩토큰에 대한 loss는 무시하면 <EOS>까지의 토큰들을 잘 예측하는데 더 집중할 수 있기때문에 성능이 더 오를것이라 생각하였다.
  - 인철님께서 실험을 해주셨는데 아무것도 안한 기본 베이스라인 코드에서 ignore index만 추가해주니 리더보드 에서의 sentence accuracy가 0.6825에서 0.7037로 올랐다.
 
-### 6/2 ~ 진행 중
+### 6/2 ~ 6/10
  - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었음(아래 그래프의 SATRN_v4).
  - 원래 SATRN논문에서 사용한 방식대로 depth-wise separable convolution으로 교체하여 학습(아래 그래프의 SATRN_v5).
 
@@ -52,12 +52,13 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 ![image](https://user-images.githubusercontent.com/51700219/121282204-0ed06780-c914-11eb-8d26-44f55edf468f.png)
  - 64 x 256으로 resize하고 depth-wise separable convolution적용하여 실험 해보니 validation sentence accuracy가 0.7527까지 올라갔다 
 
-### 6/10 ~ 진행중
+### 6/10 ~ 6/11
  - CBAM 논문에서는 attention을 계산 할 때 spatial attention만 한게 아니라 channel attention도 하였다.
  - 이를 SATRN 모델에도 적용하면 성능 개선에 도움이 될 수 있을것 같다.
  - attention을 계산하는 방식은 꽤 다양한데 CBAM 에서는 Transformer에서와는 다른 방식의 attenton을 사용하고 있다.
  - CBAM에서의 attention 계산방식이 파라미터 수가 더 적다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 46만개인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 8000개 정도의 파라미터가 필요하다.
- - 그러므로 CBAM에서처럼 channel attention을 적용해 봐야 겠다. 
+ - 그러므로 CBAM에서처럼 channel attention을 적용해 봐야 겠다.
+ - 실험 결과 점수가 약간 떨어졌다. 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 적용하는데 SATRN에서는 feature map에 2D positional encoding을 더하기 때문에 여기서 pooling을 하면 positional encoding값이 노이즈처럼 작용할 수 있을 것이다. 
 
 ### 6/
  - 학습이 완료된 모델로 validation dataset에 대해서 inference를 한 후 잘 맞추는 데이터와 못 맞추는 데이터를 나눠서 살펴보았다.
