@@ -62,7 +62,7 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
  - CBAM에서의 attention 계산방식이 파라미터 수가 더 적다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 46만개인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 8000개 정도의 파라미터가 필요하다. 다만 CBAM에서는 self attention을 하는 방식은 아니기 때문에 성능의 향상은 덜 할것이라 생각된다.
  - 파라미터 수가 훨씬 작은 CBAM의 channel attention을 적용해 봐야 겠다.
  - encoder layer에서 self attention에 들어가기 바로 전에 channel attention을 적용하도록 구현하였다(하나의 encoder layer 안에서 channel attn -> self attn -> feedforward 순으로 적용).
- - 실험 결과 점수가 떨어졌다.
+ - 실험 결과 점수가 거의 그대로였다.
  - 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 적용하는데 SATRN에서는 feature map에 2D positional encoding을 더하기 때문에 여기서 pooling을 하면 더해진 positional encoding값이 노이즈처럼 작용할 수 있을 것이다. 
 
 ### 6/11 ~ 
