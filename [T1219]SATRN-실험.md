@@ -53,13 +53,25 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
  - 64 x 256으로 resize하고 depth-wise separable convolution적용하여 실험 해보니 validation sentence accuracy가 0.7527까지 올라갔다 
 
 ### 6/10 ~ 6/11
- - CBAM 논문에서는 attention을 계산 할 때 spatial attention만 한게 아니라 channel attention도 하였다.
+ - CBAM 논문에서는 attention을 계산 할 때 spatial attention만 한게 아니라 아래 그림처럼 channel attention도 하였다.
+
+![image](https://user-images.githubusercontent.com/51700219/122502865-66688480-d032-11eb-9ee3-c0db8798f007.png)
+
  - 이를 SATRN 모델에도 적용하면 성능 개선에 도움이 될 수 있을것 같다.
  - attention을 계산하는 방식은 꽤 다양한데 CBAM 에서는 Transformer에서와는 다른 방식의 attenton을 사용하고 있다.
- - CBAM에서의 attention 계산방식이 파라미터 수가 더 적다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 46만개인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 8000개 정도의 파라미터가 필요하다.
- - 그러므로 CBAM에서처럼 channel attention을 적용해 봐야 겠다.
- - 실험 결과 점수가 거의 그대로였다. 다만 이걸 실험할 때는 데이터의 outlier들(90도, 180도, 270도 회전되어 있는 데이터)을 다시 원래상태로 회전 시킨 데이터를 사용했다. 그러므로 outlier가 그대로 있는 기존 데이터를 사용했다면 점수가 더 떨어졌을 것이다.
- - 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 적용하는데 SATRN에서는 feature map에 2D positional encoding을 더하기 때문에 여기서 pooling을 하면 positional encoding값이 노이즈처럼 작용할 수 있을 것이다. 
+ - CBAM에서의 attention 계산방식이 파라미터 수가 더 적다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 46만개인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 8000개 정도의 파라미터가 필요하다. 다만 CBAM에서는 self attention을 하는 방식은 아니기 때문에 성능의 향상은 덜 할것이라 생각된다.
+ - 파라미터 수가 훨씬 작은 CBAM의 channel attention을 적용해 봐야 겠다.
+ - encoder layer에서 self attention에 들어가기 바로 전에 channel attention을 적용하도록 구현하였다(channel attn -> self attn -> feedforward 순으로 적용).
+ - 실험 결과 점수가 떨어졌다.
+ - 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 적용하는데 SATRN에서는 feature map에 2D positional encoding을 더하기 때문에 여기서 pooling을 하면 더해진 positional encoding값이 노이즈처럼 작용할 수 있을 것이다. 
+
+### 6/11 ~ 
+ - channel attention을 적용하기 위해서는 positional encoding을 따로 적용할 수 있어야 한다.
+ - 즉 positional encoding을 feature map에 더하기 전에 channel attention을 적용하고 그 뒤에 positional encoding을 적용해야 한다.
+ - 관련된 논문을 찾아보니 positional encoding을 따로 적용할 수 있는 방식을 소개하는 논문을 찾을 수 있었다.([https://arxiv.org/abs/2006.15595](https://arxiv.org/abs/2006.15595))
+ - 논문 자체의 초점은 positional encoding을 따로 적용하는 것 보다는 현재의 positional encoding 적용방식 자체의 문제점을 지적하고 이를 해결하는 방안을 소개하는 논문이지만 해결 방식에서 positional encoding을 따로 적용해주는 방식을 쓰고 있다([자세한 설명은 여기 참고 바람](https://github.com/bcaitech1/p4-fr-9-googoo/discussions/9)).
+ - 해당 논문에서 제시한 방법을 사용하면 positional encoding에 대한 scaled dot product를 먼저 계산해 두고 feature map에 positional encoding을 적용하기 전에 channel attention을 먼저 통과시켜 주게 된다. 그 다음 self attention 단계에서 feature map만을 이용하여 query, key ,value를 만들고(이전 방식에서는 feature map에 positional encoding을 더한 것으로 query, key, value를 만들었다) scaled dot product를 계산한다. 그 후 여기에 미리 계산해놓은 positional encoding에 대한 scaled dot product를 더해주게 된다.
+ - 이런식으로 channel attention을 적용하는 단계에서 positional encoding의 영향을 받지 않게 할 수 있다.  
 
 ### 6/
  - 학습이 완료된 모델로 validation dataset에 대해서 inference를 한 후 잘 맞추는 데이터와 못 맞추는 데이터를 나눠서 살펴보았다.
@@ -68,5 +80,6 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 
 ![image](https://user-images.githubusercontent.com/51700219/120808342-f2cf6d80-c583-11eb-811e-72cce42f8480.png)
  - 긴 sequence일수록 모든 time step에서 정확한 토큰을 예측하여 정확히 문장전체를 예측하기가 어려워 진다(문장 전체를 정확히 예측할 확률인 joint probability자체가 낮아질 수 밖에 없음).
- - 일단 beam search를 이용하면 greedy보다는 확률이 높은 sequence를 찾을 수 있기 때문에 긴 문장을 예측하는데 도움이 될 것 같다. 또한 같은 토큰을 연속해서 예측한 결과 뿐만 아니라 다른 예측결과도 찾게 되므로 같은 토큰을 연속으로 예측하는 경우도 줄여줄 수 있을 것 같다. 
+ - 일단 beam search를 이용하면 greedy보다는 확률이 높은 sequence를 찾을 수 있기 때문에 긴 문장을 예측하는데 도움이 될 것 같다. 또한 같은 토큰을 연속해서 예측한 결과 뿐만 아니라 다른 예측결과도 찾게 되므로 같은 토큰을 연속으로 예측하는 경우도 줄여줄 수 있을 것 같다.
+ - 시간이 부족하여 구현하지 못하였다. 
 
