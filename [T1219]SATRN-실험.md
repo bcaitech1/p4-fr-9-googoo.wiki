@@ -71,8 +71,11 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
  - 그냥 생각해보면 positional encoding을 더하기 전에 channel attn을 하고 그 뒤에 positional encoding을 더하면 될 것 같지만, 이는 encoder layer가 1개 일때만 가능할 것 같다. encoder layer가 2개 이상이라면 이러한 방식을 적용해도 첫번째 layer의 output에는 positional encoding이 더해진 상태이기 때문에 두번째 layer에서의 channel attention은 positional encoding이 더해진 상태에서 적용되게 된다.
  - 관련된 논문을 찾아보니 positional encoding을 따로 적용할 수 있는 방식을 소개하는 논문을 찾을 수 있었다.([https://arxiv.org/abs/2006.15595](https://arxiv.org/abs/2006.15595))
  - 논문 자체의 초점은 positional encoding을 따로 적용하는 것 보다는 현재의 positional encoding 적용방식 자체의 문제점을 지적하고 이를 해결하는 방안을 소개하는 논문이지만 해결 방식에서 positional encoding을 따로 적용해주는 방식을 쓰고 있다([자세한 설명은 여기 참고 바람](https://github.com/bcaitech1/p4-fr-9-googoo/discussions/9)).
- - 해당 논문에서 제시한 방법을 사용하면 positional encoding에 대한 scaled dot product를 먼저 계산해 두고 feature map에 positional encoding을 적용하기 전에 channel attention을 먼저 통과시켜 주게 된다. 그 다음 self attention 단계에서 feature map만을 이용하여 query, key ,value를 만들고(이전 방식에서는 feature map에 positional encoding을 더한 것으로 query, key, value를 만들었다) scaled dot product를 계산한다. 그 후 여기에 미리 계산해놓은 positional encoding에 대한 scaled dot product를 더해주게 된다.
- - 이런식으로 channel attention을 적용하는 단계에서 positional encoding의 영향을 받지 않게 할 수 있다.  
+ - 해당 논문에서 제시한 방법을 사용하면 positional encoding에 대한 scaled dot product를 먼저 계산해 두고 feature map에 positional encoding을 적용하기 전에 channel attention을 먼저 통과시켜 주게 된다. 그 다음 self attention 단계에서 feature map만을 이용하여 query, key ,value를 만들고(이전 방식에서는 feature map에 positional encoding을 더한 것으로 query, key, value를 만들었다) scaled dot product를 계산한다. 그 후 여기에 미리 계산해놓은 positional encoding에 대한 scaled dot product를 더해주게 된다. 아래 그림에서 왼쪽이 기존 방식이고 오른쪽이 논문에서 제시한 방식을 적용한 것이다.
+
+![image](https://user-images.githubusercontent.com/51700219/122532969-025ab600-d05c-11eb-986c-f18489242d29.png)
+ - 이런식으로 channel attention을 적용하는 단계에서 positional encoding의 영향을 받지 않게 할 수 있다.
+ - 시간이 부족하여 결과를 제대로 확인하지 못하였다...  
 
 ### 6/
  - 학습이 완료된 모델로 validation dataset에 대해서 inference를 한 후 잘 맞추는 데이터와 못 맞추는 데이터를 나눠서 살펴보았다.
