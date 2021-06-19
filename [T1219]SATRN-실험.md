@@ -85,5 +85,13 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 ![image](https://user-images.githubusercontent.com/51700219/120808342-f2cf6d80-c583-11eb-811e-72cce42f8480.png)
  - 긴 sequence일수록 모든 time step에서 정확한 토큰을 예측하여 정확히 문장전체를 예측하기가 어려워 진다(문장 전체를 정확히 예측할 확률인 joint probability자체가 낮아질 수 밖에 없음).
  - 일단 beam search를 이용하면 greedy보다는 확률이 높은 sequence를 찾을 수 있기 때문에 긴 문장을 예측하는데 도움이 될 것 같다. 또한 같은 토큰을 연속해서 예측한 결과 뿐만 아니라 다른 예측결과도 찾게 되므로 같은 토큰을 연속으로 예측하는 경우도 줄여줄 수 있을 것 같다.
- - 시간이 부족하여 구현하지 못하였다. 
+ - 시간이 부족하여 구현하지 못하였다.
+
+### 궁금한 점
+ - positional encoding에도 dropout을 적용하는게 맞는걸까?
+ - positional encoding vector가 나타내는 것은 position정보 뿐이다.
+ - dropout을 적용하면 제거되지 않은 값들은 (1 / (1-dropout rate))가 곱해져서 rescale된다.
+ - 특정 위치의 positional encoding vector에 대해서 매번 다른 값이 제거되고 rescale될 경우 같은 위치를 매번 다른 벡터로 나타내게 된다.
+ - 이건 잘못된게 아닐까 싶다.
+ - 실험해보고 싶은데 시간이 없다. 
 
