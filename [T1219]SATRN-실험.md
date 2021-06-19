@@ -95,3 +95,6 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
  - 이건 잘못된게 아닐까 싶다.
  - 실험해보고 싶은데 시간이 없다. 
 
+### 아쉬운 점
+ - teacher forcing ratio를 조금씩 낮추는 방식을 실험해보고 싶었는데 못했다
+ - 1등팀은 teacher forcing ratio를 cos형태로 낮추는 방식을 사용하였는데 점수가 크게 올랐다고 한다. 일반화성능을 높이는데 좋은 기술인 것 같다.
