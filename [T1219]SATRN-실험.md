@@ -22,7 +22,7 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 ### 6/5 ~ 6/7 
  - ignore_index를 추가하였다.
  - 기존 베이스라인 코드에서는 CrossEntoropyLoss에 패딩토큰에 대한 ignore_index를 추가하지 않는 형태였는데 이 부분이 이해가 안되서 왜 이렇게 하는지 질문을 해보니 그냥 오타였다.
- - ignore_index를 추가하여 패딩토큰에 대한 loss는 무시하면 <EOS>까지의 토큰들을 잘 예측하는데 더 집중할 수 있기때문에 성능이 더 오를것이라 생각하였다.
+ - ignore_index를 추가하여 패딩토큰에 대한 loss는 무시하면 EOS토큰까지의 토큰들을 잘 예측하는데 더 집중할 수 있기때문에 성능이 더 오를것이라 생각하였다.
  - 인철님께서 실험을 해주셨는데 아무것도 안한 기본 베이스라인 코드에서 ignore index만 추가해주니 리더보드 에서의 sentence accuracy가 0.6825에서 0.7037로 올랐다.
 
 ### 6/2 ~ 6/10
