@@ -62,13 +62,19 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
  - CBAM에서의 attention 계산방식이 파라미터 수가 더 적다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 46만개인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 8000개 정도의 파라미터가 필요하다. 다만 CBAM에서는 self attention을 하는 방식은 아니기 때문에 성능의 향상은 덜 할것이라 생각된다.
  - 파라미터 수가 훨씬 작은 CBAM의 channel attention을 적용해 봐야 겠다.
  - encoder layer에서 self attention에 들어가기 바로 전에 channel attention을 적용하도록 구현하였다(하나의 encoder layer 안에서 channel attn -> self attn -> feedforward 순으로 적용).
+ - 아래 그림에서 처럼 구현 하였다. 그림에서 w는 feature map의 값이고 p는 positional encoding 값이다.
+
+![image](https://user-images.githubusercontent.com/51700219/122770670-a5bbfd00-d2e0-11eb-8c92-de406a091006.png)
  - 실험 결과 점수가 하락하였다.
  - 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 적용하는데 SATRN에서는 feature map에 2D positional encoding을 더하기 때문에 여기서 pooling을 하면 더해진 positional encoding값이 노이즈처럼 작용할 수 있을 것이다. 
 
 ### 6/11 ~ 
  - channel attention을 적용하기 위해서는 positional encoding을 따로 적용할 수 있어야 한다.
- - 즉 positional encoding을 feature map에 더하기 전에 channel attention을 적용하고 그 뒤에 positional encoding을 적용해야 한다.
- - 그냥 생각해보면 positional encoding을 더하기 전에 channel attn을 하고 그 뒤에 positional encoding을 더하면 될 것 같지만, 이는 encoder layer가 1개 일때만 가능할 것 같다. encoder layer가 2개 이상이라면 이러한 방식을 적용해도 첫번째 layer의 output에는 positional encoding이 더해진 상태이기 때문에 두번째 layer에서의 channel attention은 positional encoding이 더해진 상태에서 적용되게 된다.
+ - 즉 positional encoding을 더하기 전의 feature map에  channel attention을 적용하고 그 뒤에 positional encoding을 적용해야 한다.
+ - 그냥 생각해보면 positional encoding을 더하기 전에 channel attn을 하고 그 뒤에 positional encoding을 더하면 될 것 같지만(아래 그림에서 처럼), 이는 encoder layer가 1개 일때만 가능할 것 같다. encoder layer가 2개 이상이라면 이러한 방식을 적용해도 첫번째 layer의 output에는 positional encoding이 더해진 상태이기 때문에 두번째 layer에서의 channel attention은 positional encoding이 더해진 상태에서 적용되게 된다.
+
+![image](https://user-images.githubusercontent.com/51700219/122771523-7a85dd80-d2e1-11eb-84bc-d648570a1ade.png)
+
  - 관련된 논문을 찾아보니 positional encoding을 따로 적용할 수 있는 방식을 소개하는 논문을 찾을 수 있었다.([https://arxiv.org/abs/2006.15595](https://arxiv.org/abs/2006.15595))
  - 논문 자체의 초점은 positional encoding을 따로 적용하는 것 보다는 현재의 positional encoding 적용방식 자체의 문제점을 지적하고 이를 해결하는 방안을 소개하는 논문이지만 해결 방식에서 positional encoding을 따로 적용해주는 방식을 쓰고 있다([자세한 설명은 여기 참고 바람](https://github.com/bcaitech1/p4-fr-9-googoo/discussions/9)).
  - 해당 논문에서 제시한 방법을 사용하면 positional encoding에 대한 scaled dot product를 먼저 계산해 두고 feature map에 positional encoding을 적용하기 전에 channel attention을 먼저 통과시켜 주게 된다. 그 다음 self attention 단계에서 feature map만을 이용하여 query, key ,value를 만들고(이전 방식에서는 feature map에 positional encoding을 더한 것으로 query, key, value를 만들었다) scaled dot product를 계산한다. 그 후 여기에 미리 계산해놓은 positional encoding에 대한 scaled dot product를 더해주게 된다. 아래 그림에서 왼쪽이 기존 방식이고 오른쪽이 논문에서 제시한 방식을 적용한 것이다.
