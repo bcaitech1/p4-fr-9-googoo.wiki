@@ -82,7 +82,7 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 ![image](https://user-images.githubusercontent.com/51700219/122532969-025ab600-d05c-11eb-986c-f18489242d29.png)
  - 이런식으로 channel attention을 적용하는 단계에서 positional encoding의 영향을 받지 않게 할 수 있다.
 
-![image](https://user-images.githubusercontent.com/51700219/122716771-a7b49a80-d2a5-11eb-80da-07b4efba3ed3.png)
+![image](https://user-images.githubusercontent.com/51700219/122843418-5dc9c400-d33a-11eb-8024-1b766360ae40.png)
  - positional encoding을 따로 적용함으로써 accuracy를 올릴 수 있었다.
 
 ### 6/
