@@ -65,17 +65,19 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
  - 아래 그림에서 처럼 구현 하였다. 그림에서 w는 feature map의 값이고 p는 positional encoding 값이다.
 
 ![image](https://user-images.githubusercontent.com/51700219/122770670-a5bbfd00-d2e0-11eb-8c92-de406a091006.png)
- - 실험 결과 점수가 하락하였다.
+ - 실험 결과 점수가 하락하였다(SATRN이 기존 모델, SATRN_channel_attn이 channel attention을 적용한 모델).
+
+![image](https://user-images.githubusercontent.com/51700219/122852638-e866ef00-d34b-11eb-97d5-ef0c5c03f3d3.png)
  - 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 적용하는데 SATRN에서는 feature map에 2D positional encoding을 더하기 때문에 여기서 pooling을 하면 더해진 positional encoding값이 노이즈처럼 작용할 수 있을 것이다. 
 
 ### 6/11 ~ 
  - channel attention을 적용하기 위해서는 positional encoding을 따로 적용할 수 있어야 한다.
  - 즉 positional encoding을 더하기 전의 feature map에  channel attention을 적용하고 그 뒤에 positional encoding을 적용해야 한다.
- - 그냥 생각해보면 positional encoding을 더하기 전에 channel attn을 하고 그 뒤에 positional encoding을 더하면 될 것 같지만(아래 그림에서 처럼), 이는 encoder layer가 1개 일때만 가능할 것 같다. encoder layer가 2개 이상이라면 이러한 방식을 적용해도 첫번째 layer의 output에는 positional encoding이 더해진 상태이기 때문에 두번째 layer에서의 channel attention은 positional encoding이 더해진 상태에서 적용되게 된다.
+ - 그냥 생각해보면 positional encoding을 더하기 전에 channel attn을 하고 그 뒤에 positional encoding을 더하면 될 것 같지만(아래 그림에서 처럼), 이는 encoder layer가 1개 일때만 가능할 것 같다. encoder layer가 2개 이상이라면 이러한 방식을 적용해도 첫번째 layer의 output에는 positional encoding이 더해진 상태이기 때문에 두번째 layer에서의 channel attention은 positional encoding이 더해진 상태에서 적용되게 된다. 사실 이렇게 해도 될지 안될지는 좀 애매하기 때문에 실험을 해봐야 할 것 같다(결국 시간이 없어서 못했음).
 
 ![image](https://user-images.githubusercontent.com/51700219/122771523-7a85dd80-d2e1-11eb-84bc-d648570a1ade.png)
 
- - 관련된 논문을 찾아보니 positional encoding을 따로 적용할 수 있는 방식을 소개하는 논문을 찾을 수 있었다.([https://arxiv.org/abs/2006.15595](https://arxiv.org/abs/2006.15595))
+ - 관련된 논문으로 positional encoding을 따로 적용할 수 있는 방식을 소개하는 논문을 찾을 수 있었다.([https://arxiv.org/abs/2006.15595](https://arxiv.org/abs/2006.15595))
  - 논문 자체의 초점은 positional encoding을 따로 적용하는 것 보다는 현재의 positional encoding 적용방식 자체의 문제점을 지적하고 이를 해결하는 방안을 소개하는 논문이지만 해결 방식에서 positional encoding을 따로 적용해주는 방식을 쓰고 있다([자세한 설명은 여기 참고 바람](https://github.com/bcaitech1/p4-fr-9-googoo/discussions/9)).
  - 해당 논문에서 제시한 방법을 사용하면 positional encoding에 대한 scaled dot product를 먼저 계산해 두고 feature map에 positional encoding을 적용하기 전에 channel attention을 먼저 통과시켜 주게 된다. 그 다음 self attention 단계에서 feature map만을 이용하여 query, key ,value를 만들고(이전 방식에서는 feature map에 positional encoding을 더한 것으로 query, key, value를 만들었다) scaled dot product를 계산한다. 그 후 여기에 미리 계산해놓은 positional encoding에 대한 scaled dot product를 더해주게 된다. 아래 그림에서 왼쪽이 기존 방식이고 오른쪽이 논문에서 제시한 방식을 적용한 것이다.
 
@@ -84,6 +86,13 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 
 ![image](https://user-images.githubusercontent.com/51700219/122843418-5dc9c400-d33a-11eb-8024-1b766360ae40.png)
  - positional encoding을 따로 적용함으로써 accuracy를 올릴 수 있었다.
+ - 근데 점수가 올라간 게 channel attn을 적용한 것때문이 아니라 positional encoding을 따로 적용해서 올라간게 아닐까 하는 생각이 들어서 따로 더 실험을 해보았다.
+ - 기존 모델에 positional encoding을 따로 적용한 것도 실험해 보았다(SATRN: 기존모델, SATRN_PE: positional encoding을 따로 적용한 모델).
+
+![image](https://user-images.githubusercontent.com/51700219/122852847-44317800-d34c-11eb-9fd0-7dcb50e2493a.png)
+ - positional encoding을 따로 적용해도 (당연히) 점수가 오른다. 모든 실험을 한번에 보면 다음과 같다.
+
+![image](https://user-images.githubusercontent.com/51700219/122853110-b1450d80-d34c-11eb-97ce-fa7322e5d235.png)
 
 ### 6/
  - 학습이 완료된 모델로 validation dataset에 대해서 inference를 한 후 잘 맞추는 데이터와 못 맞추는 데이터를 나눠서 살펴보았다.
