@@ -70,6 +70,20 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 ![image](https://user-images.githubusercontent.com/51700219/122852638-e866ef00-d34b-11eb-97d5-ef0c5c03f3d3.png)
  - 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 적용하는데 SATRN에서는 feature map에 2D positional encoding을 더하기 때문에 여기서 pooling을 하면 더해진 positional encoding값이 노이즈처럼 작용할 수 있을 것이다. 
 
+#### positional encoding이 노이즈가 될 수도 있는 이유?
+ - feature map에 positional encoding을 더한 상태로 channel attention을 하면 position정보까지 고려해서 attention weight를 구할 수 있는게 아닐까?
+ - 자세히 생각해보면 그렇지 않은 것 같다.
+
+![image](https://user-images.githubusercontent.com/51700219/123036916-c4c5a680-d428-11eb-9107-333b74c25d25.png)
+ - 위의 그림은 feature map에 positional encoding을 더하는 것을 나타내는 그림이다. shape이 (C,H,W)인 feature map에 같은 크기의 positional encoding을 더하고 있다.
+ - positional_encoding[:,0,0]은 h=0, w=0인 위치의 position을 나타내는 벡터이다(그림의 파란색으로 빗금친 부분). 이런식으로 하나의 position을 하나의 vector로 나타낸다.
+ - 여기에 channel attention을 적용할 경우 그림에서 feature map과 positional encoding을 더한 결과인 Result의 각 채널에 대해서 pooling을 하게 된다. 즉, 그림에서 Result에서 빨간색으로 빗금친 부분에 global pooling을 적용하여 하나의 값으로 만드는 식으로 총 C개의 값을 만들고 fully connected를 통과시켜 총 C개의 attention weight를 만들게 된다.
+ - 이때 pooling을 하는 경우를 잘 생각해보자. 예를 들어 그림의 빨간색 빗금친 부분에서 pooling을 한다면 이렇게 하는게 position정보를 고려해서 pooling을 하는 것이라 할 수 있을까?
+ - 빨간색 빗금친 부분에는 각 position에 대한 positional encoding vector가 더해진 것이 아니다. 각 position에 대한 positional encoding vector의 첫번째 값만 더해진 것이다.
+ - 즉, 빨간색 빗금친 부분에 대해서 pooling을 한 결과는 각 position에 대한 정보를 고려해서 pooling을 한 것이 아니라 각 position에 대한 positional encoding vector의 첫번째 값만 고려해서 pooling을 한 것이다.
+ - 첫번째 값만으로는 그 값이 어떤 position을 나타내는지를 알기는 힘들 것이다. 즉 더해진 첫번째 값들은 어떤 정보를 나타낸다고 보기 힘들다.
+ - 그래서 노이즈라고 생각하였다.
+
 ### 6/11 ~ 
  - channel attention을 적용하기 위해서는 positional encoding을 따로 적용할 수 있어야 한다.
  - 즉 positional encoding을 더하기 전의 feature map에  channel attention을 적용하고 그 뒤에 positional encoding을 적용해야 한다.
