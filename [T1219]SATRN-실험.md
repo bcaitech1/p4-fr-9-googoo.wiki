@@ -102,14 +102,7 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
  - 이런식으로 channel attention을 적용하는 단계에서 positional encoding의 영향을 받지 않게 할 수 있다.
 
 ![image](https://user-images.githubusercontent.com/51700219/122843418-5dc9c400-d33a-11eb-8024-1b766360ae40.png)
- - positional encoding을 따로 적용함으로써 accuracy를 올릴 수 있었다.
- - 근데 점수가 올라간 게 channel attn을 적용한 것때문이 아니라 positional encoding을 따로 적용해서 올라간게 아닐까 하는 생각이 들어서 따로 더 실험을 해보았다.
- - 기존 모델에 positional encoding을 따로 적용한 것도 실험해 보았다(SATRN: 기존모델, SATRN_PE: positional encoding을 따로 적용한 모델).
-
-![image](https://user-images.githubusercontent.com/51700219/122852847-44317800-d34c-11eb-9fd0-7dcb50e2493a.png)
- - positional encoding을 따로 적용해도 (당연히) 점수가 오른다. 모든 실험을 한번에 보면 다음과 같다.
-
-![image](https://user-images.githubusercontent.com/51700219/122853110-b1450d80-d34c-11eb-97ce-fa7322e5d235.png)
+ - positional encoding을 따로 적용한 상태에서 channel attention을 적용함으로써 accuracy를 올릴 수 있었다.
 
 ### 6/
  - 학습이 완료된 모델로 validation dataset에 대해서 inference를 한 후 잘 맞추는 데이터와 못 맞추는 데이터를 나눠서 살펴보았다.
