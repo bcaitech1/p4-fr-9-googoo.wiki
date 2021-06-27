@@ -1,3 +1,5 @@
+#### 대회서버가 불안정하여 리더보드에 제출이 안되는 이유로 모든 실험은 리더보드 점수가 아닌 validation 점수를 기반으로 진행 하였음.
+
 SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 ### 5/27 ~ 5/29
  - 주어진 baseline을 그대로 실행. 30epoch단위로 끊어서 실행함. 아래는 validation data에 대한 sentence accuracy이다.
