@@ -104,6 +104,11 @@ SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 ![image](https://user-images.githubusercontent.com/51700219/122843418-5dc9c400-d33a-11eb-8024-1b766360ae40.png)
  - positional encoding을 따로 적용한 상태에서 channel attention을 적용함으로써 accuracy를 올릴 수 있었다.
 
+ - 근데 점수가 올라간 게 channel attn을 적용한 것때문이 아니라 positional encoding을 따로 적용해서 올라간게 아닐까 하는 생각이 들어서 따로 더 실험을 해보았다.
+ - 기존 모델에 channel attention은 적용하지 않은 상태로 positional encoding을 따로 적용한 것도 실험해 보았다(SATRN: 기존모델, SATRN_PE: positional encoding을 따로 적용한 모델).
+
+![image](https://user-images.githubusercontent.com/51700219/122852847-44317800-d34c-11eb-9fd0-7dcb50e2493a.png)
+ - positional encoding을 따로 적용해도 점수가 오른다. 다만 여기에 channel attention을 적용해 주면 더 올릴 수 있다.
 ### 6/
  - 학습이 완료된 모델로 validation dataset에 대해서 inference를 한 후 잘 맞추는 데이터와 못 맞추는 데이터를 나눠서 살펴보았다.
  - 대체적으로 잘 맞추는 데이터는 sequence 길이가 짧고 잘 못 맞추는 것은 sequence 길이가 긴 편이다. 못맞춘 데이터들 중에 sequence가 짧은 데이터의 경우 같은 토큰을 연속으로 예측해서 아쉽게 틀리는 경우와 대소문자를 잘못 구분하거나 비슷한 다른문자로 인식하는 경우(근데 직접 눈으로 봐도 헷갈리만 하다)도 많았다.
