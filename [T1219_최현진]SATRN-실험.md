@@ -4,9 +4,16 @@
  - 위의 예시에서의 수식이미지는 컴퓨터로 인쇄된 수식이미지 이지만 실제로는 손으로 쓴 수식이미지도 사용되었다.
  - 이 프로젝트에서 사용한 데이터에서는 이미 text localization이 수행된 데이터들이다. 즉, 이 프로젝트에서는 text recognition만 한다.
 
-#### 대회서버가 불안정하여 리더보드에 제출이 안되는 이유로 모든 실험은 리더보드 점수가 아닌 validation 점수를 기반으로 진행 하였음. 다만 다른 분들의 말에 따르면 validation 점수와 리더보드 점수가 거의 똑같다고 함. 
+# SATRN 모델 소개
+![image](https://user-images.githubusercontent.com/51700219/147440473-51748720-1f0b-475c-8601-04f9fa7f406a.png)
+ - input인 수식 이미지는 CNN을 거쳐서 feature map이 된 후 Transformer 구조를 가진 네트워크를 통과하여 최종 output이 된다.
+ - Transformer구조를 가진 부분은 기존 Transformer와 구조가 유사하지만 input으로 자연어가 아닌 feature map을 받으므로 이 부분을 고려하여 기존 Transformer와는 조금씩 다른 부분들을 가지고 있다.
+ - SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
 
-SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
+# 실험기록
+#### 대회서버가 불안정하여 리더보드에 제출이 안되는 이유로 모든 실험은 리더보드 점수가 아닌 validation 점수를 기반으로 진행 하였다. 다만 다른 분들의 말에 따르면 validation 점수와 리더보드 점수가 거의 똑같다고 한다. 
+
+
 ### 5/27 ~ 5/29
  - 주어진 baseline을 그대로 실행. 30epoch단위로 끊어서 실행함. 아래는 validation data에 대한 sentence accuracy이다.
 ![image](https://user-images.githubusercontent.com/51700219/120093544-f911b400-c155-11eb-99ca-ee4af7e4ec0f.png)
