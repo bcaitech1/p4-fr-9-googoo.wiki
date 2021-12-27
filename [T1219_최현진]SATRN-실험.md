@@ -1,3 +1,9 @@
+# 수식인식기 프로젝트 소개
+![image](https://user-images.githubusercontent.com/51700219/147439435-30a348cc-14b7-45d1-85c3-0dcc23c1a666.png)
+ - 위의 예시에서 처럼 어떤 수식이 적힌 이미지를 input으로 받으면 이 수식에 대한 latex문법 표현식을 출력해주는 모델을 만드는 프로젝트이다.
+ - 위의 예시에서의 수식이미지는 컴퓨터로 인쇄된 수식이미지 이지만 실제로는 손으로 쓴 수식이미지도 사용되었다.
+ - 이 프로젝트에서 사용한 데이터에서는 이미 text localization이 수행된 데이터들이다. 즉, 이 프로젝트에서는 text recognition만 한다.
+
 #### 대회서버가 불안정하여 리더보드에 제출이 안되는 이유로 모든 실험은 리더보드 점수가 아닌 validation 점수를 기반으로 진행 하였음. 다만 다른 분들의 말에 따르면 validation 점수와 리더보드 점수가 거의 똑같다고 함. 
 
 SATRN 논문리뷰 : https://github.com/bcaitech1/p4-fr-9-googoo/discussions/4
