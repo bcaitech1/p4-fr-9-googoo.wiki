@@ -27,8 +27,8 @@
  - epoch을 크게할 수록 learning rate가 더 천천히 증가하다가 천천히 감소하기 때문에 더 안정적으로 학습이 가능한 것으로 보인다.
 
 ### 5/29 ~ 5/30
- - STARN 베이스라인 코드 구현 관련 실험
- - https://github.com/bcaitech1/p4-fr-9-googoo/issues/5
+ - 베이스라인으로 받은 STARN 코드가 잘못되어 있는 것 같다. Transformer구조의 decoder부분의 구현이 잘못되어 있다. 
+ - 관련 issue 링크: https://github.com/bcaitech1/p4-fr-9-googoo/issues/5
 
 ### 5/31 ~ 6/2
  - 코드 구현 관련된 부분을 수정후 batch size = 34, epoch = 50으로 하여 학습.
@@ -37,10 +37,10 @@
  - 50 epoch에서 validation sentence accuracy = 0.6973. batch size = 34, epoch = 50일 때의 수정 전(0.6887)과 비교하여 약 1%정도 올랐다.
 
 ### 6/5 ~ 6/7 
- - ignore_index를 추가하였다.
+ - 코드에서 loss함수에 ignore_index를 추가하였다.
  - 기존 베이스라인 코드에서는 CrossEntoropyLoss에 패딩토큰에 대한 ignore_index를 추가하지 않는 형태였는데 이 부분이 이해가 안되서 왜 이렇게 하는지 질문을 해보니 그냥 오타였다.
  - ignore_index를 추가하여 패딩토큰에 대한 loss는 무시하면 EOS토큰까지의 토큰들을 잘 예측하는 것에 더 집중할 수 있기때문에 성능이 더 오를것이라 생각하였다.
- - 인철님께서 실험을 해주셨는데 아무것도 안한 기본 베이스라인 코드에서 ignore index만 추가해주니 리더보드 에서의 sentence accuracy가 0.6825에서 0.7037로 올랐다.
+ - 다른 팀원분께서 실험을 해주셨는데 아무것도 안한 기본 베이스라인 코드에서 ignore index만 추가해주니 리더보드 에서의 sentence accuracy가 0.6825에서 0.7037로 올랐다.
 
 ### 6/2 ~ 6/10
  - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었음(아래 그래프의 SATRN_v4).
