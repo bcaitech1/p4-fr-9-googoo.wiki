@@ -85,11 +85,11 @@
  - 시간을 아끼기 위해 10에폭으로 실험을 하였다. 실험 결과 점수가 하락하였다(SATRN이 기존 모델, SATRN_channel_attn이 channel attention을 적용한 모델).
 
 ![image](https://user-images.githubusercontent.com/51700219/122852638-e866ef00-d34b-11eb-97d5-ef0c5c03f3d3.png)
- - 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 적용하는데 SATRN에서는 feature map에 2D positional encoding을 더하기 때문에 여기서 pooling을 하면 더해진 positional encoding값이 노이즈처럼 작용할 수 있을 것이다. 
+ - 아무래도 positional encoding때문인 것 같다. CBAM에서의 channel attention은 feature map에 max,avg pooling을 바로 적용하는데 SATRN에서는 feature map에 2D positional encoding을 먼저 더한 후 여기서 pooling을 하기 때문에 더해진 positional encoding값이 pooling을 할 때 노이즈처럼 작용할 수 있을 것이다. 
 
 #### positional encoding이 노이즈가 될 수도 있는 이유?
- - feature map에 positional encoding을 더한 상태로 channel attention을 하면 position정보까지 고려해서 attention weight를 구할 수 있는게 아닐까?
- - 자세히 생각해보면 그렇지 않은 것 같다.
+ - feature map에 positional encoding을 더한 상태로 pooling을 하면 position정보까지 고려해서 pooling이 되지 않을까?
+ - 자세히 생각해보면 그렇지 않다.
 
 ![image](https://user-images.githubusercontent.com/51700219/123366633-7e508300-d5b3-11eb-8e1b-1bd10d701aea.png)
  - 위의 그림은 feature map에 positional encoding을 더하는 것을 나타내는 그림이다. shape이 (C,H,W)인 feature map에 같은 크기의 positional encoding을 더하고 있다.
