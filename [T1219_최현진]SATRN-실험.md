@@ -43,28 +43,27 @@
  - 다른 팀원분께서 실험을 해주셨는데 아무것도 안한 기본 베이스라인 코드에서 ignore index만 추가해주니 리더보드 에서의 sentence accuracy가 0.6825에서 0.7037로 올랐다.
 
 ### 6/2 ~ 6/10
- - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었음(아래 그래프의 SATRN_v4).
- - 원래 SATRN논문에서 사용한 방식대로 depth-wise separable convolution으로 교체하여 학습(아래 그래프의 SATRN_v5).
+ - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었다(아래 그래프의 SATRN_v4).
+ - 원래 SATRN논문에서 사용한 방식대로 depth-wise separable convolution으로 교체하여 학습해보았다(아래 그래프의 SATRN_v5).
 
 ![image](https://user-images.githubusercontent.com/51700219/120734943-b02a7880-c524-11eb-94d9-e2fd98c8bd79.png)
- - v5가 convolution을 적용한 모델.
  - 처음에는 점수가 더 잘나오다가 끝에 가서는 기존 모델(v4)보다 점수가 더 낮게 되었다(v4의 accuracy : 0.6973, v5의 accuracy:0.689).
 
 ![image](https://user-images.githubusercontent.com/51700219/120735139-05ff2080-c525-11eb-91ee-e18af0d02b7e.png)
- - train data에 대한 sentence accuracy는 v5가 v4보다 항상 높았다.
+ - 위의 그래프에서 처럼 train data에 대한 sentence accuracy는 v5가 v4보다 항상 높았다.
  - 과적합이라 판단하고 drop out rate를 기존의 0.1에서 0.3으로 높여서 다시 실험해보았다.
 
 ![image](https://user-images.githubusercontent.com/51700219/121015322-d32f8380-c7d5-11eb-88cf-ea7a914f174d.png)
- - drop out을 0.3으로 준 모델(v6)의 validation sentence accuracy가 v5(drop out 0.1)보다 안좋게 나왔다.
+ - 위의 그래프에서 처럼 drop out을 0.3으로 준 모델(v6)의 validation sentence accuracy가 v5(drop out 0.1)보다 안좋게 나왔다.
  - drop out을 너무 과하게 준 것으로 보이므로 0.2로 줄여서 다시 실험해 보았다.
 
 ![image](https://user-images.githubusercontent.com/51700219/121016056-a62fa080-c7d6-11eb-840e-38f96da23ee9.png)
- - drop out을 0.2로 준 모델(v7)이 v5보다 0.003정도 더 높게 나왔다. 그러나 여전히 v4보다는 작다.
+ - 위의 그래프에서 처럼 drop out을 0.2로 준 모델(v7)이 v5보다 0.003정도 더 높게 나왔다. 그러나 여전히 v4보다는 작다.
  - drop out을 좀 더 조절해주면 좀 더 accuracy를 높일 수도 있을 것 같았지만 시간이 너무 오래 걸려서 하지 않았다. 한다고 하더라도 v4보다 크게 높은 점수를 얻을 수 있을 것 같진 않았다.
- - 이에 대해 가설을 하나 세웠는데 현재 가지고 있는 train 데이터로는 validation 데이터에게 까지 적용할 수 있는 global한 feature를 더 이상 뽑아낼 수 없는게 아닐까 하는 것이다.
- - 그래서 depth-wise separable convolution을 적용해도 뽑을 수 있는 global feature가 한정되어 있으니 depth-wise separable convolution을 적용하나 안하나 결과가 비슷한 것 같다. 다만 train data에만 적용되는 local feature는 train loss가 0이 될 때까지 계속 있으므로 depth-wise separable convolution을 적용했을 때의 train sentence accuracy가 더 높은 것 같다.
- - 이를 확인해보려면 데이터가 더 있어야 할 것 같다. fully connected로는 global feature를 더 뽑는것에 한계가 있지만 depth-wise separable convolution으로는 fully connected보다 더 많은 global feature를 뽑을 수 있을만큼 데이터가 많다면 확인해 볼 수 있을 것 같다.
- - 마침 우리 팀의 현준님께서 128x128로 resize해서 사용하던 이미지 데이터를 64 x 256으로 resize 해보는 실험을 해보신 결과 validation data에 대한 점수를 크게 올려 주셨다.(validation sentence accuracy가 0.7401까지 올라갔다) validation data에 대한 점수가 올랐다는 것은 이렇게 resize 된 데이터에는 뽑을 수 있는 global feature가 기존보다 더 많다는 것이므로 데이터를 늘리지 않고도 resize만 해서 위의 가설을 실험해 볼 수 있을 것 같다.
+ - 이에 대해 가설을 하나 세웠는데 현재 가지고 있는 train 데이터로는 validation 데이터에게 까지 적용할 수 있는 global한 feature를 더 이상 학습할 수 없는게 아닐까 하는 것이다. 즉, 학습할 수 있는 global feature는 전부 학습해서 더 이상 남아있지 않아서 더 좋은 모델을 써도 점수가 안오르거나 심지어 오버피팅으로 점수가 낮아지는게 아닐까? 마치 2차 다항함수로부터 뽑힌 데이터에 대해 fitting을 할 때 2차 다항함수 모델을 쓰나 10차 다항함수 모델을 쓰나 fitting결과는 비슷한 것과 비슷한 맥락이다(regularization이 잘 되어 있다는 가정하에).
+ - 그래서 depth-wise separable convolution을 적용해도 학습할 수 있는 global feature가 더 이상 없으니 depth-wise separable convolution을 적용하나 안하나 결과가 비슷한 것 같다. 다만 train data에만 적용되는 local feature는 train loss가 0이 될 때까지 계속 학습할 수 있으므로 depth-wise separable convolution을 적용했을 때의 train sentence accuracy가 더 높은 것이다.
+ - 이를 확인해보려면 데이터가 더 있어야 할 것 같다. fully connected로는 global feature를 더 학습하는 것에 한계가 있지만 depth-wise separable convolution으로는 fully connected보다 더 많은 global feature를 학습할 수 있을만큼 데이터가 많다면 확인해 볼 수 있을 것이다.
+ - 마침 다른 팀원분께서 128x128로 resize해서 사용하던 이미지 데이터를 64 x 256으로 resize 해보는 실험을 해보신 결과 validation data에 대한 점수를 크게 올려 주셨다.(validation sentence accuracy가 0.7401까지 올라갔다) validation data에 대한 점수가 올랐다는 것은 이렇게 resize 된 데이터에는 학습할 수 있는 global feature가 기존보다 더 많다는 것이므로 데이터를 늘리지 않고도 resize만 해서 위의 가설을 실험해 볼 수 있을 것 같다.
 
 ![image](https://user-images.githubusercontent.com/51700219/121282204-0ed06780-c914-11eb-8d26-44f55edf468f.png)
  - 64 x 256으로 resize하고 depth-wise separable convolution적용하여 실험 해보니 validation sentence accuracy가 기존의 0.7404에서 0.7527까지 올라갔다 
