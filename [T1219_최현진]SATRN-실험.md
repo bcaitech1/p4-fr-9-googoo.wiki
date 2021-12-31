@@ -69,20 +69,20 @@
  - 이에 대해 가설을 하나 세웠는데 현재 가지고 있는 train 데이터로는 validation 데이터에게 까지 적용할 수 있는 global한 feature를 더 이상 학습할 수 없는게 아닐까 하는 것이다. 즉, 학습할 수 있는 global feature는 전부 학습해서 더 이상 남아있지 않아서 더 좋은 모델을 써도 점수가 안오르거나 심지어 오버피팅으로 점수가 낮아지는게 아닐까? 마치 2차 다항함수로부터 뽑힌 데이터에 대해 fitting을 할 때 2차 다항함수 모델을 쓰나 10차 다항함수 모델을 쓰나 fitting결과는 비슷한 것과 비슷한 맥락이다(regularization이 잘 되어 있다는 가정하에).
  - 그래서 depth-wise separable convolution을 적용해도 학습할 수 있는 global feature가 더 이상 없으니 depth-wise separable convolution을 적용하나 안하나 결과가 비슷한 것 같다. 다만 train data에만 적용되는 local feature는 train loss가 0이 될 때까지 계속 학습할 수 있으므로 depth-wise separable convolution을 적용했을 때의 train sentence accuracy가 더 높은 것이다.
  - 이를 확인해보려면 데이터가 더 있어야 할 것 같다. fully connected로는 global feature를 더 학습하는 것에 한계가 있지만 depth-wise separable convolution으로는 fully connected보다 더 많은 global feature를 학습할 수 있을만큼 데이터가 많다면 확인해 볼 수 있을 것이다.
- - 마침 다른 팀원분께서 128x128로 resize해서 사용하던 이미지 데이터를 64 x 256으로 resize 해보는 실험을 해보신 결과 validation data에 대한 점수를 크게 올려 주셨다.(validation sentence accuracy가 0.7401까지 올라갔다) validation data에 대한 점수가 올랐다는 것은 이렇게 resize 된 데이터에는 학습할 수 있는 global feature가 기존보다 더 많다는 것이므로 데이터를 늘리지 않고도 resize만 해서 위의 가설을 실험해 볼 수 있을 것 같다.
+ - 마침 다른 팀원분께서 128x128로 resize해서 사용하던 이미지 데이터를 64 x 256으로 resize 해보는 실험을 해보신 결과 validation data에 대한 점수를 크게 올려 주셨다(validation sentence accuracy가 0.7401까지 올라갔다). validation data에 대한 점수가 올랐다는 것은 이렇게 resize 된 데이터에는 학습할 수 있는 global feature가 기존보다 더 많다는 것이므로 데이터를 늘리지 않고도 resize만 해서 위의 가설을 실험해 볼 수 있을 것 같다.
 
 ![image](https://user-images.githubusercontent.com/51700219/121282204-0ed06780-c914-11eb-8d26-44f55edf468f.png)
- - 64 x 256으로 resize하고 depth-wise separable convolution적용하여 실험 해보니 validation sentence accuracy가 기존의 0.7404에서 0.7527까지 올라갔다 
+ - 64 x 256으로 resize하고 depth-wise separable convolution적용하여 실험 해보니 validation sentence accuracy가 기존의 0.7401에서 0.7527까지 올라갔다 
 
 ### 6/10 ~ 6/11
- - CBAM 논문에서는 attention을 계산 할 때 spatial attention만 한게 아니라 아래 그림처럼 channel attention도 하였다.
+ - CBAM 논문을 공부해보니 여기서는 attention을 계산 할 때 spatial attention만 한게 아니라 아래 그림처럼 channel attention도 하여 점수를 올렸다고 한다.
 
 ![image](https://user-images.githubusercontent.com/51700219/122502865-66688480-d032-11eb-9ee3-c0db8798f007.png)
 
  - CBAM에서는 channel attention과 spatial attention을 번갈아 가면서 적용하는 방식으로 score를 올렸다고 한다.
- - SATRN도 image를 input으로 받고 attention을 사용하는 모델이므로 CBAM의 channel attention을 SATRN 모델에도 적용하면 성능 개선에 도움이 될 수 있을것 같다.
+ - SATRN도 image를 input으로 받고 attention을 사용하는 모델이므로 CBAM의 channel attention을 SATRN 모델에도 적용하면 성능 개선에 도움이 될 수 있을것이라 생각하였다.
  - attention을 계산하는 방식은 꽤 다양한데 CBAM 에서는 Transformer에서와는 다른 방식의 attenton을 사용하고 있다.
- - CBAM에서의 attention 계산방식이 파라미터 수가 더 적다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 36만개(query, key, value에 대한 linear layer가 따로 존재하고 output linear layer도 존재)인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 20000개 정도의 파라미터가 필요하다(CBAM에서는 하나의 channle attn 모듈이 가지는 파라미터는 shared mlp밖에 없기 때문. mlp의 크기도 transformer의 self attention에서 linear layer의 크기보다 더 작다.). 다만 CBAM에서는 self attention을 하는 방식은 아니기 때문에 성능의 향상은 덜 할것이라 생각된다.
+ - CBAM에서의 attention 계산방식이 파라미터 수가 더 적다. 현재 사용중인 모델을 기준으로 Transformer의 self attention으로 channel attention을 적용할 경우 필요한 파라미터수는 한번 channel attention을 할 때마다 대략 36만개(query, key, value에 대한 linear layer가 따로 존재하고 output linear layer도 존재)인 반면 CBAM에서의 방식을 쓰면 한번 channel attention을 할 때마다 20000개 정도의 파라미터가 필요하다(CBAM에서는 하나의 channle attn 모듈이 가지는 파라미터는 shared mlp밖에 없기 때문. mlp의 크기도 transformer의 self attention에서 linear layer의 크기보다 더 작다.). 다만 CBAM에서는 self attention을 하는 방식은 아니기 때문에 성능의 향상은 덜 할 것이라 생각된다.
  - 파라미터 수가 훨씬 작은 CBAM의 channel attention을 적용해 봐야 겠다.
  - encoder layer에서 self attention에 들어가기 바로 전에 channel attention을 적용하도록 구현하였다(하나의 encoder layer 안에서 channel attn -> self attn -> feedforward 순으로 적용).
  - 아래 그림에서 처럼 구현 하였다. 그림에서 w는 feature map의 값이고 p는 positional encoding 값이다.
@@ -118,7 +118,7 @@
 
  - 관련된 논문으로 positional encoding을 따로 적용할 수 있는 방식을 소개하는 논문을 찾을 수 있었다.([https://arxiv.org/abs/2006.15595](https://arxiv.org/abs/2006.15595))
  - 논문 자체의 초점은 positional encoding을 따로 적용하는 것 보다는 현재의 positional encoding 적용방식 자체의 문제점을 지적하고 이를 해결하는 방안을 소개하는 논문이지만 해결 방식에서 positional encoding을 따로 적용해주는 방식을 쓰고 있다([자세한 설명은 여기 참고 바람](https://github.com/bcaitech1/p4-fr-9-googoo/discussions/9)).
- - 해당 논문에서 제시한 방법을 사용하면 positional encoding에 대한 query,key의 내적을 따로 미리 계산해 두고 positional encoding이 더해지지 않은 feature map을 channel attention으로 먼저 통과시켜 주게 된다. 그 다음 self attention 단계에서 feature map만을 이용하여 query, key ,value를 만들고(이전 방식에서는 feature map에 positional encoding을 더한 것으로 query, key, value를 만들었다) query,key의 내적를 계산한다. 그 후 여기에 미리 계산해놓은 positional encoding에 대한 query,key의 내적을 더해주게 된다. 아래 그림에서 왼쪽이 기존 방식이고 오른쪽이 논문에서 제시한 방식을 적용한 것이다.
+ - 해당 논문에서 제시한 방법을 사용하면 positional encoding에 대한 query,key의 내적을 따로 미리 계산해 두고 positional encoding이 더해지지 않은 feature map을 channel attention으로 먼저 통과시켜 주게 된다. 그 다음 self attention 단계에서는 channel attention의 output(여기에는 feature map의 정보만 있다. positional encoding에 대한 정보는 없음)을 이용하여 query, key ,value를 만들고 query, key의 내적를 계산한다. 그 후 여기에 미리 계산해놓은 positional encoding에 대한 query,key의 내적을 더해준 후 softmax를 통과시켜주면 attention weight 계산이 완료되는 것이다. 아래 그림에서 왼쪽이 기존 방식이고 오른쪽이 논문에서 제시한 방식을 응용한 것이다.
 
 ![image](https://user-images.githubusercontent.com/51700219/122532969-025ab600-d05c-11eb-986c-f18489242d29.png)
  - 이런식으로 channel attention을 적용하는 단계에서 positional encoding의 영향을 받지 않게 할 수 있다.
@@ -126,7 +126,7 @@
 ![image](https://user-images.githubusercontent.com/51700219/129671053-492a845e-62ee-4beb-9aa0-56ab71898f97.png)
  - positional encoding을 따로 적용한 상태에서 channel attention을 적용함으로써 accuracy를 올릴 수 있었다(SATRN: 기존모델, SATRN_channel_attn_PE: channel attention을 적용하고 positional encoding을 따로 적용한 모델).
 
- - 근데 점수가 올라간 게 channel attn을 적용한 것때문이 아니라 positional encoding을 따로 적용해서 올라간게 아닐까 하는 생각이 들어서 따로 더 실험을 해보았다.
+ - 근데 점수가 올라간 게 channel attn을 적용한 것 때문이 아니라 positional encoding을 따로 적용해서 올라간게 아닐까 하는 생각이 들어서 따로 더 실험을 해보았다.
  - 기존 모델에 channel attention은 적용하지 않은 상태로 positional encoding을 따로 적용한 것도 실험해 보았다(SATRN: 기존모델, SATRN_PE: positional encoding을 따로 적용한 모델).
 
 ![image](https://user-images.githubusercontent.com/51700219/129670884-94984116-175f-42d4-915b-bd3dccc804be.png)
