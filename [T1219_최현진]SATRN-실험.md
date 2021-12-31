@@ -43,17 +43,17 @@
  - 50 epoch에서 validation sentence accuracy = 0.6973. batch size = 34, epoch = 50일 때의 수정 전(0.6887)과 비교하여 약 1%정도 올랐다.
 
 ### 6/5 ~ 6/7 
- - 코드에서 loss함수에 ignore_index를 추가하였다.
- - 기존 베이스라인 코드에서는 CrossEntoropyLoss에 패딩토큰에 대한 ignore_index를 추가하지 않는 형태였는데 이 부분이 이해가 안되서 왜 이렇게 하는지 질문을 해보니 그냥 오타였다.
- - ignore_index를 추가하여 패딩토큰에 대한 loss는 무시하면 EOS토큰까지의 토큰들을 잘 예측하는 것에 더 집중할 수 있기때문에 성능이 더 오를것이라 생각하였다.
- - 다른 팀원분께서 실험을 해주셨는데 아무것도 안한 기본 베이스라인 코드에서 ignore index만 추가해주니 리더보드 에서의 sentence accuracy가 0.6825에서 0.7037로 올랐다.
+ - 코드에서 loss함수를 계산할 때 padding토큰에 대한 loss를 무시하는 부분을 추가하였다.
+ - 기존 베이스라인 코드에서는 CrossEntoropyLoss에 패딩토큰에 대한 loss까지도 계산하는 형태였는데 이 부분이 이해가 안되서 왜 이렇게 하는지 질문을 해보니 그냥 오타였다.
+ - padding 토큰에 대한 loss는 무시함으로써 padding 토큰을 무시하면 End Of Sentence 토큰까지의 토큰들을 잘 예측하는 것에 더 집중할 수 있기 때문에 성능이 더 오를것이라 생각하였다.
+ - 다른 팀원분께서 실험을 해주셨는데 아무것도 안한 기본 베이스라인 코드에서 padding토큰에 대한 loss를 무시하는 코드만 추가하였더니 sentence accuracy가 0.6825에서 0.7037로 올랐다.
 
 ### 6/2 ~ 6/10
  - 베이스라인 코드에는 encoder의 feedforward network로 fully connected가 사용되었다(아래 그래프의 SATRN_v4).
  - 원래 SATRN논문에서 사용한 방식대로 depth-wise separable convolution으로 교체하여 학습해보았다(아래 그래프의 SATRN_v5).
 
 ![image](https://user-images.githubusercontent.com/51700219/120734943-b02a7880-c524-11eb-94d9-e2fd98c8bd79.png)
- - 처음에는 점수가 더 잘나오다가 끝에 가서는 기존 모델(v4)보다 점수가 더 낮게 되었다(v4의 accuracy : 0.6973, v5의 accuracy:0.689).
+ - 위의 그래프에서 처럼 처음에는 accuracy가 더 높게 나오다가 끝에 가서는 기존 모델(v4)보다 더 낮게 되었다(v4의 accuracy : 0.6973, v5의 accuracy:0.689).
 
 ![image](https://user-images.githubusercontent.com/51700219/120735139-05ff2080-c525-11eb-91ee-e18af0d02b7e.png)
  - 위의 그래프에서 처럼 train data에 대한 sentence accuracy는 v5가 v4보다 항상 높았다.
