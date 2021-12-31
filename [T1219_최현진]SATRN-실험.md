@@ -26,7 +26,7 @@
  - 30epoch 이후 부터 학습을 이어서 진행해 보았다. 아래는 이에 대한 sentnece accuracy이다.
 ![image](https://user-images.githubusercontent.com/51700219/120093580-4857e480-c156-11eb-9b57-b88b74ed6fb0.png)
  - overfit이 계속 일어나서 중간에 중단하였다. 30epoch정도가 적절해 보인다.
- - 다만 아래 그림(첫 30epoch동안의 learning rate)에서처럼 총 epoch수를 기준으로 learning rate가 cyclic하게 조절되는 스케쥴러를 사용하였기 때문에 처음부터 총 epoch수를 30이 아니라 50이나 다른 수로 잡는다면 결과가 달라질 수 있다. 하지만 30epoch씩 두번 하는건 과적합을 일으킨다. 두번째 30에폭에서는 learning rate가 다시 증가하게 되고 learning rate가 너무 크면 score가 튈 수 있기 때문이다.
+ - 다만 아래 그림(첫 30epoch동안의 learning rate)에서처럼 총 epoch수를 기준으로 learning rate가 cyclic하게 조절되는 스케쥴러를 사용하였기 때문에 처음부터 총 epoch수를 30이 아니라 50이나 다른 수로 잡는다면 결과가 달라질 수 있다. 하지만 30epoch씩 두번 하는건 과적합을 일으킨다. 두번째 30에폭에서는 learning rate가 다시 증가하게 되고 learning rate가 너무 크면 loss가 수렴하지 않고 튈 수 있기 때문이다.
 
 ![image](https://user-images.githubusercontent.com/51700219/120093655-ad133f00-c156-11eb-98b5-4434f6add32d.png)
  - 나중에 더 해보니 처음부터 50에폭으로 잡으면 accuracy가 더 올라간다. 60에폭으로 하면 더더 올라간다.
