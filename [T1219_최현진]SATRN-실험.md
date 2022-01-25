@@ -40,7 +40,7 @@
  - 코드 구현 관련된 부분을 수정후 batch size = 34, epoch = 50으로 하여 학습.
 
 ![image](https://user-images.githubusercontent.com/51700219/120580288-e2c06c80-c463-11eb-9e2a-a8bdd5dbcb33.png)
- - 50 epoch에서 validation sentence accuracy = 0.6973. batch size = 34, epoch = 50일 때의 수정 전(0.6887)과 비교하여 약 1%정도 올랐다.
+ - 수정 후 validation sentence accuracy = 0.6973으로 수정 전(0.6887)과 비교하여 약 1%정도 올랐다.
 
 ### 6/5 ~ 6/7 
  - 코드에서 loss함수를 계산할 때 padding토큰에 대한 loss를 무시하는 부분을 추가하였다.
